@@ -13,6 +13,8 @@ func (a *WebsiteRouter) InitRouter(Router *gin.RouterGroup) {
 
 	baseApi := v2.ApiGroupApp.BaseApi
 	{
+		websiteRouter.GET("/waf/basic", baseApi.GetBasicWAF)
+		websiteRouter.POST("/waf/basic", baseApi.SaveBasicWAF)
 		websiteRouter.POST("/search", baseApi.PageWebsite)
 		websiteRouter.GET("/list", baseApi.GetWebsites)
 		websiteRouter.POST("", baseApi.CreateWebsite)

@@ -22,6 +22,16 @@ const webSiteRouter = {
             },
         },
         {
+            path: '/websites/waf',
+            name: 'WebsiteBasicWAF',
+            component: () => import('@/views/website/waf/index.vue'),
+            meta: {
+                title: 'basicWaf.title',
+                icon: 'p-website',
+                permission: 'website_view',
+            },
+        },
+        {
             path: '/websites/:id/config/:tab',
             name: 'WebsiteConfig',
             component: () => import('@/views/website/website/config/index.vue'),

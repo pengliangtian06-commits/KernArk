@@ -30,7 +30,6 @@ let loadGeneration = 0;
 const defaults = computed(() => createDefaultFooterNavigationLinks(isIntl.value, docsUrl.value));
 const links = computed(() => mergeFooterNavigationLinks(setting.value, defaults.value));
 const labels: Record<FooterNavigationKey, string> = {
-    learnMore: 'license.knowMorePro',
     forum: 'setting.forum',
     documentation: 'setting.doc2',
     project: 'setting.project',

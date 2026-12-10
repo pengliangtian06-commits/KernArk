@@ -8839,6 +8839,36 @@ const message = {
 };
 
 export default {
+    basicWaf: {
+        "title": "Basic WAF",
+        "scope": "Configuration scope",
+        "global": "Global rules",
+        "ruleJSON": "Rules (JSON array)",
+        "invalidJSON": "Enter a valid JSON array.",
+        "unavailable": "Install and start the 1Panel OpenResty app to configure WAF.",
+        "rules": {
+            "waf": "Enable WAF",
+            "args": "Query parameters",
+            "cookie": "Cookies",
+            "header": "HTTP headers",
+            "defaultUaBlack": "Default User-Agent rules",
+            "defaultUrlBlack": "Default URL rules",
+            "methodWhite": "HTTP methods",
+            "sql": "SQL injection",
+            "xss": "Cross-site scripting",
+            "cc": "Rate limiting",
+            "fileExt": "Upload restrictions",
+            "strict": "Strict detection",
+            "notFoundCount": "404 rate limiting",
+            "attackCount": "Attack rate limiting",
+            "ipWhite": "IP allowlist",
+            "ipBlack": "IP denylist",
+            "urlWhite": "URL allowlist",
+            "urlBlack": "URL denylist",
+            "uaWhite": "User-Agent allowlist",
+            "uaBlack": "User-Agent denylist"
+        }
+    },
     ...getFuLocaleMessage('en'),
     ...message,
 };

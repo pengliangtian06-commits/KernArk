@@ -1,7 +1,6 @@
 <template>
     <div :key="$route.fullPath" id="dashboard">
         <RouterButton
-            show-expires-at
             :buttons="[
                 {
                     label: i18n.global.t('menu.home'),
@@ -1251,13 +1250,6 @@ const hideEntrance = () => {
     showEntranceWarn.value = false;
 };
 
-const loadUpgradeStatus = async () => {
-    if (!isAdmin.value || isEnterprise.value) {
-        return;
-    }
-    await globalStore.checkForUpgrade();
-};
-
 const loadSettingInfo = async () => {
     const safeCache = getDashboardCache('safeStatus');
     const memoCache = getDashboardCache('memoCarouselSetting');
@@ -1336,7 +1328,6 @@ const fetchData = async () => {
     onLoadBaseInfo(true, 'all');
     scheduleDeferredFetch();
     setTimeout(() => {
-        loadUpgradeStatus();
     }, 2000);
 };
 

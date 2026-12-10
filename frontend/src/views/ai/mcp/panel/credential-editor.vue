@@ -699,7 +699,7 @@ onBeforeRouteLeave((to) => {
     if (
         !globalStore.isLogin ||
         !canManageCredential.value ||
-        ['entrance', 'Expired', 'EnterpriseLicenseRequired'].includes(String(to.name))
+        ['entrance', 'Expired'].includes(String(to.name))
     ) {
         discard();
         return true;

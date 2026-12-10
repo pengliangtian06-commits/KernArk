@@ -8,7 +8,7 @@ var IndexHtml embed.FS
 //go:embed all:assets
 var Assets embed.FS
 
-//go:embed favicon.png
+//go:embed favicon.png kernark-license.txt
 var Favicon embed.FS
 
 //go:embed static/*

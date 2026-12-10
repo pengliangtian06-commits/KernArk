@@ -38,6 +38,7 @@ core/cmd/server/web/assets
 core/cmd/server/web/monacoeditorwork
 core/cmd/server/web/index.html
 frontend/auto-imports.d.ts
+core/cmd/server/web/kernark-license.txt
 frontend/components.d.ts
 frontend/src/xpack
 frontend/src/enterprise

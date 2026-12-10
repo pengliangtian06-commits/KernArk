@@ -88,19 +88,6 @@ class RequestHttp {
                     }
                     return Promise.reject(data);
                 }
-                if (data.code == ResultEnum.ERR_XPACK) {
-                    globalStore.isProductPro = false;
-                    window.location.reload();
-                    return Promise.reject(data);
-                }
-                if (data.code == ResultEnum.ERR_ENTERPRISE) {
-                    globalStore.isEnterpriseLicensed = false;
-                    const routeName = router.currentRoute.value.name;
-                    if (globalStore.isLogin && routeName !== 'EnterpriseLicenseRequired') {
-                        router.push({ name: 'EnterpriseLicenseRequired' });
-                    }
-                    return Promise.reject(data);
-                }
                 if (data.code == ResultEnum.NODE_UNBIND) {
                     await changeToLocal();
                     window.location.reload();

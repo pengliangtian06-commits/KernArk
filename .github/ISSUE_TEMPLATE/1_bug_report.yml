@@ -1,62 +1,18 @@
-name: 'Bug Report'
-description: 'Report an Bug'
+name: 缺陷报告
+description: 报告可复现的运行问题
 title: '[Bug] '
-assignees: wanghe-fit2cloud
 body:
-  - type: markdown
-    attributes:
-      value: "## Contact Information"
-  - type: input
-    validations:
-      required: false
-    attributes:
-      label: "Contact Information"
-      description: "The ways to quickly contact you: WeChat group number and nickname, email, etc."
-  - type: markdown
-    attributes:
-      value: "## Environment Information"
-  - type: dropdown
-    validations:
-      required: true
-    attributes:
-      label: "Product"
-      description: "Please select the product you want to give feedback on."
-      options:
-        - "1Panel"
-        - "AI Gateway"
-        - "Other"
-  - type: input
-    validations:
-      required: true
-    attributes:
-      label: "Version"
-      description: |
-        Log in to the 1Panel Web console and check the current version at the bottom right of the page;
-        or log in to the AI gateway and click *About* in the upper right corner to view the current version.
-  - type: markdown
-    attributes:
-      value: "## Detailed information"
   - type: textarea
+    id: environment
     attributes:
-      label: "Problem Description"
-      description: "Briefly describe the issue you’ve encountered."
+      label: 运行环境
+      description: 填写面板版本、Linux 发行版和 Docker 版本。
     validations:
       required: true
   - type: textarea
+    id: reproduction
     attributes:
-      label: "Steps to Reproduce"
-      description: "How can this issue be reproduced."
+      label: 复现步骤
+      description: 描述操作步骤、预期结果和实际结果。提交日志前请隐去账号、令牌和访问地址。
     validations:
       required: true
-  - type: textarea
-    attributes:
-      label: "The expected correct result"
-  - type: textarea
-    attributes:
-      label: "Related log output"
-      description: "Please paste any relevant log output here. It will automatically be formatted as code, so no backticks are necessary."
-      render: shell
-  - type: textarea
-    attributes:
-      label: "Additional Information"
-      description: "If you have any additional information to provide, you can include it here (screenshots, videos, etc., are welcome)."

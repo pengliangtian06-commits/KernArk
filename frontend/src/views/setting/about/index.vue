@@ -3,20 +3,15 @@
         <LayoutContent v-loading="loading" :title="$t('setting.about')" :divider="true">
             <template #main>
                 <div style="text-align: center; margin-top: 20px">
-                    <div style="justify-self: center" class="logo">
-                        <img
-                            v-if="themeConfig.logo && !logoLoadFailed"
-                            style="width: 80px"
-                            :src="`/api/v2/images/logo?t=${Date.now()}`"
-                            @error="logoLoadFailed = true"
-                            alt=""
-                        />
-                        <PrimaryLogo v-else />
+                    <div class="logo">
+                        <img :src="brandMark" alt="" />
                     </div>
-                    <h3 class="description">{{ themeConfig.title || $t('setting.description') }}</h3>
-                    <div class="flex justify-center">
-                        <SystemUpgrade class="upgrade" />
-                    </div>
+                    <h3 class="description">磐匣KernArk</h3>
+                    <p>北京月明潮生科技有限公司开发</p>
+                    <p>基于 1Panel 社区版 v2.6.0 二次开发</p>
+                    <el-link href="/public/kernark-license.txt" target="_blank" rel="noopener noreferrer">
+                        GPL-3.0
+                    </el-link>
                     <div class="flex w-full justify-center my-5 flex-wrap md:flex-row gap-4">
                         <el-link @click="toDoc" class="system-link">
                             <el-icon><Document /></el-icon>
@@ -44,12 +39,10 @@
 <script lang="ts" setup>
 import { getSystemAvailable } from '@/api/modules/setting';
 import { onMounted, ref } from 'vue';
-import SystemUpgrade from '@/components/system-upgrade/index.vue';
 import { useGlobalStore } from '@/composables/useGlobalStore';
-import PrimaryLogo from '@/assets/images/1panel-logo.svg?component';
-const { docsUrl, themeConfig } = useGlobalStore();
+import brandMark from '@/assets/images/kernark-mark.png';
+const { docsUrl } = useGlobalStore();
 const loading = ref();
-const logoLoadFailed = ref(false);
 
 const toDoc = () => {
     window.open(docsUrl.value.endsWith('/') ? docsUrl.value : `${docsUrl.value}/`, '_blank', 'noopener,noreferrer');
@@ -94,8 +87,5 @@ onMounted(() => {
         width: 95%;
         height: 45px;
     }
-}
-.upgrade {
-    all: initial;
 }
 </style>

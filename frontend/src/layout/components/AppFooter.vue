@@ -2,27 +2,18 @@
     <div class="footer" :class="{ 'footer--mobile': isMobile }">
         <div class="footer-content">
             <div class="footer-copyright">
-                <a v-if="!isIntl" href="https://fit2cloud.com/" target="_blank">
-                    Copyright © 2014-{{ year }} {{ $t('commons.fit2cloud') }}
-                </a>
-                <a v-else href="https://1panel.pro/" target="_blank">
-                    Copyright © {{ year }} {{ $t('commons.lingxia') }}
-                </a>
+                <span>北京月明潮生科技有限公司开发</span>
             </div>
             <FooterNavigation class="footer-navigation-panel" />
-            <SystemUpgrade class="footer-upgrade" />
         </div>
     </div>
 </template>
 
 <script setup lang="ts">
-import SystemUpgrade from '@/components/system-upgrade/index.vue';
 import FooterNavigation from '@/components/footer-navigation/index.vue';
 import { useGlobalStore } from '@/composables/useGlobalStore';
 
-const { isIntl, isMobile } = useGlobalStore();
-
-const year = new Date().getFullYear();
+const { isMobile } = useGlobalStore();
 </script>
 
 <style scoped lang="scss">
@@ -72,10 +63,6 @@ const year = new Date().getFullYear();
 .footer-navigation-panel {
     order: -1;
     flex-basis: 100%;
-}
-
-.footer-upgrade {
-    white-space: nowrap;
 }
 
 @media (min-width: 768px) {

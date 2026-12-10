@@ -8219,6 +8219,36 @@ const message = {
     },
 };
 export default {
+    basicWaf: {
+        "title": "基础 WAF",
+        "scope": "配置范围",
+        "global": "全局规则",
+        "ruleJSON": "规则（JSON 数组）",
+        "invalidJSON": "请输入有效的 JSON 数组。",
+        "unavailable": "请安装并启动应用商店的 OpenResty，再配置 WAF。",
+        "rules": {
+            "waf": "启用 WAF",
+            "args": "参数规则",
+            "cookie": "Cookie 规则",
+            "header": "请求头规则",
+            "defaultUaBlack": "默认 UA 规则",
+            "defaultUrlBlack": "默认 URL 规则",
+            "methodWhite": "HTTP 方法",
+            "sql": "SQL 注入防护",
+            "xss": "跨站脚本防护",
+            "cc": "访问频率限制",
+            "fileExt": "上传限制",
+            "strict": "严格检测",
+            "notFoundCount": "404 频率限制",
+            "attackCount": "攻击频率限制",
+            "ipWhite": "IP 白名单",
+            "ipBlack": "IP 黑名单",
+            "urlWhite": "URL 白名单",
+            "urlBlack": "URL 黑名单",
+            "uaWhite": "UA 白名单",
+            "uaBlack": "UA 黑名单"
+        }
+    },
     ...getFuLocaleMessage('zh'),
     ...message,
 };

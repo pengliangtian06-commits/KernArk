@@ -21,7 +21,7 @@ const GlobalStore = defineStore('GlobalState', {
         language: i18n.global.locale.value,
         device: DeviceType.Desktop,
         themeConfig: {
-            panelName: '',
+            panelName: '磐匣KernArk',
             primary: '#005eeb',
             theme: 'auto',
             footer: true,
